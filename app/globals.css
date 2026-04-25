@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+
+:root {
+  /* Subtle Dark Purple — Muted & Refined */
+  --bg-primary:   #0d0d12;
+  --bg-secondary: #13131a;
+  --bg-elevated:  #1a1a24;
+
+  --text-primary:   #d4d4e8;
+  --text-secondary: #6b6b82;
+  --text-muted:     #3d3d52;
+
+  --accent:        #7c5cbf; /* Muted mid-purple */
+  --accent-soft:   #9d7de0; /* Slightly brighter for active states */
+  --accent-glow:   rgba(124, 92, 191, 0.15);
+
+  --border:        rgba(255,255,255,0.06);
+  --border-hover:  rgba(255,255,255,0.12);
+
+  --user-bubble:   #1c1c2a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.input-wrap {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: border-color 0.2s;
+}
+.input-wrap:focus-within {
+  border-color: var(--border-hover);
+}
+
+.pill-btn {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.pill-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--bg-elevated); border-radius: 4px; }
