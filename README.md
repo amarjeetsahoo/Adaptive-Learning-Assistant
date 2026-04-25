@@ -83,6 +83,27 @@ An intelligent, gamified learning platform built with Next.js that adapts to you
 
 5.  Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## 🐳 Docker & Cloud Run Deployment
+
+This project is configured with a multi-stage `Dockerfile` and uses Next.js `standalone` output mode to drastically reduce the container size. This makes it perfect for deployment to **Google Cloud Run** or any Docker-compatible hosting.
+
+**Build and Run Locally:**
+```bash
+docker build -t adaptive-learning-app .
+docker run -p 3000:3000 adaptive-learning-app
+```
+
+**Deploying to Google Cloud Run:**
+You can deploy directly from your source code using the Google Cloud CLI:
+```bash
+gcloud run deploy adaptive-learning \
+  --source . \
+  --platform managed \
+  --region us-central1 \
+  --allow-unauthenticated
+```
+*(Make sure you have enabled the Cloud Run API and Cloud Build API in your GCP project).*
+
 ## 🗺 Project Structure
 
 *   `app/`: Next.js App Router pages (Home, Chat, Dashboard, Onboarding).
